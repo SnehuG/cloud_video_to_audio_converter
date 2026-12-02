@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Cloud Audio Converter</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🎵 Cloud Audio Converter</h1>
+
+        <p>Convert your video into MP3</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p class="error">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST"
+              enctype="multipart/form-data">
+
+            <label>Select Video File</label>
+
+            <input type="file"
+                   name="video"
+                   accept=".mp4,.mov,.mkv,.webm,.avi"
+                   required>
+
+            <button type="submit">
+                Convert to MP3
+            </button>
+
+        </form>
+
+        <p class="footer">
+            Upload a video you own or are
+            authorized to convert.
+        </p>
+
+    </div>
+
+</body>
+</html>
